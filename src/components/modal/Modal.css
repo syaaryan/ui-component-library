@@ -1,0 +1,311 @@
+/* ============================================================
+   MODAL / DRAWER / SIDEBAR — Modal.css
+   ============================================================ */
+
+
+/* ── Root container (portal mount point) ─────────────────── */
+.modal__root {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Prevents content beneath from being reachable while open */
+  isolation: isolate;
+}
+
+
+/* ── Backdrop ─────────────────────────────────────────────── */
+.modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgb(15 23 42 / 0.45); /* --color-text at 45% */
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.modal__backdrop--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Drawer backdrop covers the full viewport behind the panel */
+.modal__backdrop--drawer {
+  cursor: pointer; /* signals it's clickable to dismiss */
+}
+
+
+/* ── Panel — shared base ──────────────────────────────────── */
+.modal__panel {
+  position: fixed;
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+
+  background: var(--white);
+  box-shadow: var(--shadow-xl);
+
+  /* Prevent panel content from overflowing */
+  overflow: hidden;
+
+  /* Accessible focus outline when the panel itself receives focus */
+  outline: none;
+}
+
+.modal__panel:focus-visible {
+  box-shadow: var(--shadow-xl), var(--shadow-focus);
+}
+
+
+/* ============================================================
+   MODE: MODAL (centered dialog)
+   ============================================================ */
+.modal__panel--modal {
+  border-radius: var(--radius-modal);
+  /* Vertical padding handles breathing room on short viewports */
+  margin: var(--space-6);
+  max-height: calc(100vh - var(--space-12));
+
+  /* Entry: scale up from slightly smaller */
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  transition:
+    opacity var(--duration-slow) var(--ease-spring),
+    transform var(--duration-slow) var(--ease-spring);
+}
+
+.modal__panel--modal.modal__panel--open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Size variants */
+.modal__panel--modal.modal__panel--sm { width: 100%; max-width: 360px; }
+.modal__panel--modal.modal__panel--md { width: 100%; max-width: 520px; }
+.modal__panel--modal.modal__panel--lg { width: 100%; max-width: 720px; }
+
+
+/* ============================================================
+   MODE: DRAWER (slides in from a side edge)
+   ============================================================ */
+.modal__panel--drawer {
+  top: 0;
+  bottom: 0;
+  max-height: 100vh;
+  border-radius: var(--radius-none);
+}
+
+/* Placement */
+.modal__panel--drawer.modal__panel--right {
+  right: 0;
+  border-left: 1.5px solid var(--color-primary);
+  transform: translateX(100%);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.modal__panel--drawer.modal__panel--left {
+  left: 0;
+  border-right: 1.5px solid var(--color-primary);
+  transform: translateX(-100%);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.modal__panel--drawer.modal__panel--open {
+  transform: translateX(0);
+}
+
+/* Drawer size variants */
+.modal__panel--drawer.modal__panel--sm { width: min(300px, 85vw); }
+.modal__panel--drawer.modal__panel--md { width: min(400px, 90vw); }
+.modal__panel--drawer.modal__panel--lg { width: min(560px, 95vw); }
+
+
+/* ============================================================
+   MODE: SIDEBAR (persistent side panel — no backdrop)
+   ============================================================ */
+.modal__panel--sidebar {
+  top: 0;
+  bottom: 0;
+  max-height: 100vh;
+  border-radius: var(--radius-none);
+}
+
+.modal__panel--sidebar.modal__panel--right {
+  right: 0;
+  border-left: 1.5px solid var(--color-primary);
+  transform: translateX(100%);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.modal__panel--sidebar.modal__panel--left {
+  left: 0;
+  border-right: 1.5px solid var(--color-primary);
+  transform: translateX(-100%);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.modal__panel--sidebar.modal__panel--open {
+  transform: translateX(0);
+}
+
+/* Sidebar size variants */
+.modal__panel--sidebar.modal__panel--sm { width: 240px; }
+.modal__panel--sidebar.modal__panel--md { width: 320px; }
+.modal__panel--sidebar.modal__panel--lg { width: 480px; }
+
+
+/* ============================================================
+   PANEL INTERNALS
+   ============================================================ */
+
+/* ── Header ───────────────────────────────────────────────── */
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-md);
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  flex-shrink: 0;
+}
+
+.modal__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0; /* allows text to truncate */
+}
+
+.modal__title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.modal__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: var(--alert-line-height);
+}
+
+
+/* ── Close button ─────────────────────────────────────────── */
+.modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  /* Touch target — WCAG 2.5.5 */
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+
+  color: var(--color-text-subtle);
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  transition:
+    color var(--transition-base),
+    background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.modal__close:hover {
+  color: var(--color-text);
+  background: var(--color-info-bg);
+  border-color: var(--color-primary);
+}
+
+.modal__close:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-color: var(--color-primary);
+}
+
+.modal__close:active {
+  background: var(--color-info-bg);
+  box-shadow: var(--shadow-inner);
+}
+
+
+/* ── Divider ──────────────────────────────────────────────── */
+.modal__divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-primary) 20%,
+    var(--color-accent) 80%,
+    transparent
+  );
+  opacity: 0.2;
+  flex-shrink: 0;
+  margin: 0 var(--space-6);
+}
+
+
+/* ── Body ─────────────────────────────────────────────────── */
+.modal__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-6);
+
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: var(--alert-line-height);
+
+  /* Subtle scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-subtle) transparent;
+
+  /* Remove outline on programmatic focus — it's a scroll region */
+  outline: none;
+}
+
+.modal__body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal__body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal__body::-webkit-scrollbar-thumb {
+  background: var(--color-text-subtle);
+  border-radius: var(--radius-full);
+  opacity: var(--standard-opacity);
+}
+
+
+/* ── Footer ───────────────────────────────────────────────── */
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gap-sm);
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  flex-shrink: 0;
+}
+
+
+/* ── Reduced motion: disable all animations ──────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .modal__backdrop,
+  .modal__panel--modal,
+  .modal__panel--drawer,
+  .modal__panel--sidebar {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,125 @@
+
+
+/* ------------------------------------------------------------
+   BASE
+   ------------------------------------------------------------ */
+.btn {
+  /* Layout */
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--gap-xs);
+
+  /* Sizing — meets WCAG 2.5.5 44px touch target */
+  min-height:  var(--touch-target-min);
+  padding:     var(--padding-button);
+
+  /* Typography */
+  font-family: var(--font-sans);
+  font-size:   var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+
+  /* Shape */
+  border-radius: var(--radius-button);
+  border:        solid transparent;
+
+  /* Interaction */
+  cursor:     pointer;
+  user-select: none;
+  transition: background-color var(--transition-base),
+              border-color     var(--transition-base),
+              color            var(--transition-base),
+              box-shadow       var(--transition-base);
+}
+
+/* Focus — always visible, never remove */
+.btn:focus-visible {
+  outline:    none;
+  box-shadow: var(--shadow-focus);
+}
+
+
+/* ------------------------------------------------------------
+   PRIMARY
+   Filled — high emphasis action
+   ------------------------------------------------------------ */
+.btn--primary {
+  background-color: var(--color-primary);
+  border-color:     var(--color-primary);
+  color:            var(--color-text-inverse);
+  box-shadow:       var(--shadow-sm);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color:     var(--color-primary-hover);
+  box-shadow:       var(--shadow-md);
+}
+
+.btn--primary:active:not(:disabled) {
+  box-shadow: var(--shadow-xs);
+}
+
+
+/* ------------------------------------------------------------
+   SECONDARY
+   Outlined — medium emphasis action
+   ------------------------------------------------------------ */
+.btn--secondary {
+  background-color: transparent;
+  border-color:     var(--color-primary);
+  color:            var(--color-primary);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-info-bg);
+  border-color:     var(--color-primary-hover);
+  color:            var(--color-primary-hover);
+}
+
+.btn--secondary:active:not(:disabled) {
+  background-color: var(--color-info-bg);
+}
+
+
+/* ------------------------------------------------------------
+   GHOST / DISABLED
+   Low emphasis — visually muted, non-interactive
+   ------------------------------------------------------------ */
+.btn--ghost {
+  background-color: transparent;
+  border-color:     var(--color-text-subtle);
+  color:            var(--color-text-subtle);
+  cursor:           not-allowed;
+  opacity:          var(--standard-opacity);
+  box-shadow:       none;
+}
+
+
+
+
+/* ------------------------------------------------------------
+   LOADING
+   Communicates in-progress state — no spinner, text only
+   ------------------------------------------------------------ */
+.btn--loading {
+  background-color: var(--color-primary);
+  border-color:     var(--color-primary);
+  color:            var(--color-text-inverse);
+  cursor:           not-allowed;
+  opacity:          var(--lighter-opacity);
+  box-shadow:       var(--shadow-xs);
+}
+
+.btn--loading:hover,
+.btn--loading:active {
+  background-color: var(--color-primary);
+  border-color:     var(--color-primary);
+  box-shadow:       var(--shadow-xs);
+}
+
+.btn__loading-text {
+  /* Prevents layout shift — same rhythm as normal label */
+  display: inline-block;
+}

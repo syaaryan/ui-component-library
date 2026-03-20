@@ -1,0 +1,314 @@
+/* ============================================================
+   DESIGN TOKENS — index.css
+   Modern UI Stack | Accessible Spacing & Radius
+   ============================================================ */
+
+
+
+
+/* ------------------------------------------------------------
+   FONTS
+   No imports required — all system fonts
+   ------------------------------------------------------------ */
+:root {
+  --font-sans:  "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono:  "Cascadia Code", "SF Mono", Consolas, monospace;
+  --font-serif: Georgia, serif;
+}
+
+
+
+
+/* ------------------------------------------------------------
+   FONT SIZE
+   Base is 1rem (16px)
+   Scale uses a 1.25 major third for harmonic rhythm
+   ------------------------------------------------------------ */
+:root {
+  --text-xs:   0.75rem;    /*  12px — captions, labels only  */
+  --text-sm:   0.875rem;   /*  14px — secondary text         */
+  --text-base: 1rem;       /*  16px — body default           */
+  --text-lg:   1.125rem;   /*  18px — emphasized body        */
+  --text-xl:   1.25rem;    /*  20px — small headings         */
+  --text-2xl:  1.5rem;     /*  24px                          */
+  --text-3xl:  1.875rem;   /*  30px                          */
+  --text-4xl:  2.25rem;    /*  36px                          */
+  --text-5xl:  3rem;       /*  48px — hero headings          */
+}
+
+
+
+/* ------------------------------------------------------------
+   FONT WEIGHT
+   ------------------------------------------------------------ */
+:root {
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+}
+
+
+
+
+/* ------------------------------------------------------------
+   COLORS — AAA Certified Pairs (7:1+ contrast ratio)
+   Slate & Electric Blue theme
+   ------------------------------------------------------------ */
+:root {
+
+    /* Base Surfaces */
+    --color-bg:          #f8fafc;
+
+    /* Text all AAA on --color-bg */
+    --color-text:        #0F172A;
+    --color-text-muted:  #334155;   
+    --color-text-subtle: #475569; 
+    --color-text-inverse:#f8fafc;   /* for use on dark bg */
+
+    /* Brand */
+    --color-primary:     #143694;
+    --color-primary-hover: #1e40af;
+
+    /* Accent */
+    --color-accent:      #0369a1;
+    --color-accent-hover: #075985;
+
+
+    /* Semantic */
+    --color-success:     #166534;   
+    --color-warning:     #92400e;   
+    --color-danger:      #991b1b;   
+    --color-info:        #1e40af;   
+
+
+    /* Semantic backgrounds (light tints for alerts/badges) */
+    --color-success-bg:  #f0fdf4;
+    --color-warning-bg:  #fffbeb;
+    --color-danger-bg:   #fef2f2;
+    --color-info-bg:     #eff6ff;
+
+    --white:             #ffffff;
+    --standard-opacity:  0.55;
+    --lighter-opacity:   0.75;
+    
+
+}
+
+
+
+
+/* ------------------------------------------------------------
+   SPACING
+   ------------------------------------------------------------ */
+:root {
+  --space-0:  0px;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-9:  36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-32: 128px;
+ 
+  /* Touch target — WCAG 2.5.5 requires 44x44px minimum */
+  --touch-target-min: 44px;
+ 
+  /* Content widths — 65ch optimal for readability */
+  --content-width-xs:    40ch;
+  --content-width-prose: 65ch;
+  --content-width-wide:  90ch;
+  --content-width-full:  1280px;
+
+  --max-card-width:      400px;  
+}
+
+
+
+
+/* ------------------------------------------------------------
+   SEMANTIC SPACING ALIASES
+   ------------------------------------------------------------ */
+:root {
+  /* Padding inside components */
+  --padding-input:   var(--space-2) var(--space-3);   
+  --padding-button:  var(--space-3) var(--space-6);   
+  --padding-card:    var(--space-6);                  
+  --padding-section: var(--space-12) var(--space-8);  
+  --padding-page:    var(--space-8);                  
+ 
+  /* Gaps between elements */
+  --gap-xs:  var(--space-2);   
+  --gap-sm:  var(--space-3);   
+  --gap-md:  var(--space-4);   
+  --gap-lg:  var(--space-6);   
+  --gap-xl:  var(--space-10);  
+  --gap-2xl: var(--space-16);  
+
+  /* Line heights */
+  --alert-line-height: 1.5;
+}
+
+
+
+ 
+ 
+/* ------------------------------------------------------------
+   BORDER RADIUS — Soft & Accessible
+   ------------------------------------------------------------ */
+:root {
+  /* Scale */
+  --radius-none: 0px;
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-3xl:  32px;
+  --radius-full: 9999px;
+ 
+  /* Semantic aliases */
+  --radius-button:  var(--radius-2xl);   
+  --radius-input:   var(--radius-md);   
+  --radius-card:    var(--radius-xl);   
+  --radius-modal:   var(--radius-2xl);  
+  --radius-badge:   var(--radius-full); 
+  --radius-avatar:  var(--radius-full); 
+  --radius-tooltip: var(--radius-sm);   
+  --radius-image:   var(--radius-lg);   
+}
+
+
+ 
+ 
+/* ------------------------------------------------------------
+   SHADOWS
+   Layered shadows for depth hierarchy
+   ------------------------------------------------------------ */
+:root {
+  --shadow-xs:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm:  0 1px 3px 0 rgb(0 0 0 / 0.1),
+                0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.1),
+                0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1),
+                0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.1),
+                0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+ 
+  /* Focus ring — always high contrast, never rely on color alone */
+  --shadow-focus: 0 0 0 3px rgb(29 78 216 / 0.45);
+}
+
+
+
+
+/* ------------------------------------------------------------
+   TRANSITIONS
+   ------------------------------------------------------------ */
+:root {
+  --duration-fast:   100ms;
+  --duration-base:   200ms;
+  --duration-slow:   300ms;
+  --duration-slower: 500ms;
+  --ease-default:    cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:         cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:        cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-base: var(--duration-base) var(--ease-default);
+}
+
+
+
+html {
+  /* Respect user's OS font size preference */
+  font-size: 100%;
+  /* Smooth scrolling — disable for users who prefer reduced motion */
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+ 
+body {
+  font-family:  var(--font-sans);
+  font-size:    var(--text-base);
+  font-weight:  var(--font-weight-normal);
+  line-height:  var(--leading-base);
+  color:        var(--color-text);
+  background:   var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+/* Accessible focus styles — never remove outline, style it instead */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+
+ 
+/* Images */
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+
+ 
+/* Links */
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-base);
+}
+
+
+ 
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+
+ 
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+
+ 
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl);  }
+h5 { font-size: var(--text-lg);  }
+h6 { font-size: var(--text-base);}
+ 

@@ -1,0 +1,145 @@
+/* ============================================================
+   INPUT FORM — Input.css
+   ============================================================ */
+
+/* Card wrapper */
+.input-form__card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-10) var(--space-10);
+  width: var(--content-width-wide);
+  max-width: var(--max-card-width);
+  margin: var(--space-0) auto;
+  box-sizing: border-box;
+}
+
+/* Heading */
+.input-form__heading {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-8) 0;
+  letter-spacing: -0.02em;
+}
+
+/* Form layout */
+.input-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+/* Field group */
+.input-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Label */
+.input-form__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Base input */
+.input-form__input {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-input);
+  padding: var(--padding-input);
+  width: 100%;
+  min-height: var(--touch-target-min);
+  box-sizing: border-box;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  outline: none;
+}
+
+.input-form__input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.input-form__input:hover {
+  border-color: var(--color-text-subtle);
+}
+
+.input-form__input:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Error state */
+.input-form__input--error {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.input-form__input--error:focus-visible {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Password wrapper — positions the toggle button inside the field */
+.input-form__password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-form__input--password {
+  padding-right: var(--space-14); /* room for the toggle */
+}
+
+/* Show/Hide toggle */
+.input-form__toggle {
+  position: absolute;
+  right: var(--space-3);
+  background: none;
+  border: none;
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-base);
+  min-height: unset;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.input-form__toggle:hover {
+  color: var(--color-accent-hover);
+}
+
+.input-form__toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Error message */
+.input-form__error {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+/* Submit button — override btn sizing to keep it compact */
+.input-form__submit.btn {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-6);
+  font-size: var(--text-sm);
+  min-height: var(--touch-target-min);
+  border-radius: var(--radius-button);
+}
