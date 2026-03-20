@@ -2,7 +2,7 @@
 
 > Take-home assignment submission  
 > Author: **Aaryan Hakim**  
-> Repository: **[GitHub URL]**
+> Repository: **https://github.com/syaaryan/ui-component-library**
 
 ---
 
